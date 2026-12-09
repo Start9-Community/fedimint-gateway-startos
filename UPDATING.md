@@ -4,10 +4,10 @@ The `gatewayd` image is built locally from `Dockerfile`, which extends the upstr
 
 ## Determining the upstream version
 
-- **Fedimint Gateway** ([fedimint/fedimint](https://github.com/fedimint/fedimint)) — source repo for `gatewayd`.
+- **Fedimint Gateway** ([fedimint/fedimint](https://github.com/fedimint/fedimint)) — source repo for `gatewayd`. List upstream tags rather than relying on GitHub's Latest badge, and choose the newest stable release, skipping alpha, beta, and release-candidate tags:
 
   ```
-  gh release view -R fedimint/fedimint --json tagName -q .tagName
+  gh api 'repos/fedimint/fedimint/tags?per_page=100' --paginate --jq '.[].name'
   ```
 
   Pin lives in `Dockerfile` (`FROM fedimint/gatewayd:v<version>`).
