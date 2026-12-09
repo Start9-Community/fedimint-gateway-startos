@@ -32,6 +32,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     const peerMulti = sdk.MultiHost.of(effects, 'peer')
     const peerMultiOrigin = await peerMulti.bindPort(ldkPort, {
       protocol: null,
+      transport: 'tcp',
       addSsl: null,
       preferredExternalPort: ldkPort,
       secure: { ssl: false },
